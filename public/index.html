@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>浙大心桥</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="app-shell">
+      <section id="view-landing" class="view active">
+        <div class="panel hero-panel">
+          <div class="brand-dot"><img src="/uploads/图标.png" alt="浙大心桥" class="brand-logo" /></div>
+          <h1>浙大心桥</h1>
+          <p class="sub">浙大同城恋爱匹配平台：不在主校区，身边也能遇见对的人</p>
+
+          <div class="features">
+            <div class="feature-item">
+              <span>真实身份</span>
+              <small>学校邮箱认证，仅限浙大在读与校友</small>
+            </div>
+            <div class="feature-item">
+              <span>同城校友匹配</span>
+              <small>找到和你在同一座城市的浙大人</small>
+            </div>
+            <div class="feature-item">
+              <span>长期关系导向</span>
+              <small>优先认真恋爱与稳定沟通人群</small>
+            </div>
+          </div>
+
+          <button id="goLogin" class="btn btn-primary">登录账号</button>
+          <button id="goRegister" class="btn btn-ghost">注册账号</button>
+          <button id="goGuest" class="btn btn-text">游客体验</button>
+        </div>
+      </section>
+
+      <section id="view-register" class="view">
+        <div class="panel form-panel">
+          <button class="back-btn" data-back="landing">←</button>
+          <h2>注册</h2>
+          <p class="sub">先完成学校邮箱认证，再进入匹配主页</p>
+
+          <div class="progress"><span></span></div>
+
+          <label class="field">
+            <span>学校邮箱</span>
+            <div class="inline">
+              <input id="regEmail" placeholder="学校邮箱/校友邮箱" />
+              <button id="btnCode" class="btn small">发送验证码</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>验证码</span>
+            <input id="regCode" placeholder="6位验证码" />
+          </label>
+
+          <label class="field">
+            <span>密码</span>
+            <input id="regPassword" type="password" placeholder="至少6位" />
+          </label>
+
+          <label class="field">
+            <span>身份</span>
+            <select id="regRole">
+              <option value="undergraduate">本科生</option>
+              <option value="graduate">研究生</option>
+              <option value="alumni">校友</option>
+              <option value="both">研究生+校友</option>
+            </select>
+          </label>
+
+          <p id="regHint" class="hint"></p>
+          <button id="btnRegister" class="btn btn-primary">完成注册并进入主页</button>
+        </div>
+      </section>
+
+      <section id="view-login" class="view">
+        <div class="panel form-panel">
+          <button class="back-btn" data-back="landing">←</button>
+          <h2>登录</h2>
+          <p class="sub">支持学校邮箱登录</p>
+
+          <div class="tabs">
+            <button id="tabPwdLogin" class="tab active" data-mode="password">密码登录</button>
+            <button id="tabCodeLogin" class="tab" data-mode="code">验证码登录</button>
+          </div>
+
+          <!-- 密码登录 -->
+          <div id="loginPwdForm">
+            <label class="field">
+              <span>学校邮箱</span>
+              <input id="loginEmail" placeholder="学校邮箱/校友邮箱" />
+            </label>
+
+            <label class="field">
+              <span>密码</span>
+              <input id="loginPassword" type="password" placeholder="请输入密码" />
+            </label>
+
+            <p class="hint"><a href="#" id="goForgot" style="color:#5e6cf6;text-decoration:none;font-size:13px;">忘记密码？</a></p>
+
+            <p id="loginHint" class="hint"></p>
+            <button id="btnLogin" class="btn btn-primary">登录并进入主页</button>
+          </div>
+
+          <!-- 验证码登录 -->
+          <div id="loginCodeForm" class="hidden">
+            <label class="field">
+              <span>学校邮箱</span>
+              <div class="inline">
+                <input id="loginCodeEmail" placeholder="学校邮箱/校友邮箱" />
+                <button id="btnLoginCode" class="btn small">发送验证码</button>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>验证码</span>
+              <input id="loginCodeInput" placeholder="6位验证码" />
+            </label>
+
+            <p id="loginCodeHint" class="hint"></p>
+            <button id="btnLoginWithCode" class="btn btn-primary">验证码登录</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-forgot" class="view">
+        <div class="panel form-panel">
+          <button class="back-btn" data-back="login">←</button>
+          <h2>重置密码</h2>
+          <p class="sub">通过学校邮箱验证码重置密码</p>
+
+          <label class="field">
+            <span>学校邮箱</span>
+            <div class="inline">
+              <input id="forgotEmail" placeholder="学校邮箱/校友邮箱" />
+              <button id="btnForgotCode" class="btn small">发送验证码</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>验证码</span>
+            <input id="forgotCode" placeholder="6位验证码" />
+          </label>
+
+          <label class="field">
+            <span>新密码</span>
+            <input id="forgotNewPassword" type="password" placeholder="至少6位" />
+          </label>
+
+          <p id="forgotHint" class="hint"></p>
+          <button id="btnResetPassword" class="btn btn-primary">重置密码</button>
+        </div>
+      </section>
+
+      <section id="view-home" class="view">
+        <div class="panel home-panel">
+          <div class="home-top">
+            <h2 id="homeTitle">我的资料</h2>
+            <div class="actions">
+              <button id="btnLogout" class="btn small ghost">退出</button>
+            </div>
+          </div>
+
+          <p id="authState" class="hint"></p>
+
+          <div id="authArea" class="profile-page hidden">
+            <!-- 头像区域 -->
+            <div class="avatar-section">
+              <div class="avatar-wrapper" id="avatarWrapper">
+                <div class="avatar-placeholder" id="avatarPlaceholder">+</div>
+                <img id="avatarPreview" class="avatar-img hidden" src="" alt="头像" />
+                <input type="file" id="avatarInput" accept="image/*" hidden />
+              </div>
+              <p class="avatar-hint">点击上传头像</p>
+            </div>
+
+            <!-- 基本信息 -->
+            <div class="card profile-card">
+              <h3>基本信息</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <span>昵称</span>
+                  <input id="nickname" placeholder="给自己取个名字" />
+                </div>
+                <div class="field">
+                  <span>性别</span>
+                  <div class="searchable-select" data-target="gender">
+                    <input class="select-input" id="gender" placeholder="选择性别" autocomplete="off" />
+                    <div class="select-dropdown">
+                      <div class="select-option" data-value="male">男</div>
+                      <div class="select-option" data-value="female">女</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span>出生年份</span>
+                  <input id="birthYear" type="number" placeholder="如 2000" />
+                </div>
+                <div class="field">
+                  <span>身份</span>
+                  <div class="searchable-select" data-target="currentStatus">
+                    <input class="select-input" id="currentStatus" placeholder="选择当前状态" autocomplete="off" />
+                    <div class="select-dropdown">
+                      <div class="select-option" data-value="in_school">在校</div>
+                      <div class="select-option" data-value="internship">异地实习</div>
+                      <div class="select-option" data-value="thesis_outside">异地毕设</div>
+                      <div class="select-option" data-value="research_assignment">分院/外派科研</div>
+                      <div class="select-option" data-value="working">工作</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span>学院 / 研究院</span>
+                  <div class="searchable-select" data-target="institute">
+                    <input class="select-input" id="institute" placeholder="选择或搜索学院/研究院" autocomplete="off" />
+                    <div class="select-dropdown">
+                      <div class="select-option" data-value="cs">计算机科学与技术学院</div>
+                      <div class="select-option" data-value="ee">电气工程学院</div>
+                      <div class="select-option" data-value="mech">机械工程学院</div>
+                      <div class="select-option" data-value="ce">建筑工程学院</div>
+                      <div class="select-option" data-value="bio">生命科学学院</div>
+                      <div class="select-option" data-value="med">医学院</div>
+                      <div class="select-option" data-value="law">光华法学院</div>
+                      <div class="select-option" data-value="manage">管理学院</div>
+                      <div class="select-option" data-value="econ">经济学院</div>
+                      <div class="select-option" data-value="edu">教育学院</div>
+                      <div class="select-option" data-value="art">艺术与考古学院</div>
+                      <div class="select-option" data-value="sci">理学院</div>
+                      <div class="select-option" data-value="ae">航空航天学院</div>
+                      <div class="select-option" data-value="ist">信息与电子工程学院</div>
+                      <div class="select-option" data-value="zje">浙江大学爱丁堡大学联合学院</div>
+                      <div class="select-option" data-value="zibs">浙江大学国际联合商学院</div>
+                      <div class="select-option" data-value="other">其他学院/研究院</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span>年级</span>
+                  <div class="searchable-select" data-target="grade">
+                    <input class="select-input" id="grade" placeholder="选择年级" autocomplete="off" />
+                    <div class="select-dropdown">
+                      <div class="select-option" data-value="大一">大一</div>
+                      <div class="select-option" data-value="大二">大二</div>
+                      <div class="select-option" data-value="大三">大三</div>
+                      <div class="select-option" data-value="大四">大四</div>
+                      <div class="select-option" data-value="研一">研一</div>
+                      <div class="select-option" data-value="研二">研二</div>
+                      <div class="select-option" data-value="研三">研三</div>
+                      <div class="select-option" data-value="博一">博一</div>
+                      <div class="select-option" data-value="博二">博二</div>
+                      <div class="select-option" data-value="博三">博三</div>
+                      <div class="select-option" data-value="博四">博四</div>
+                      <div class="select-option" data-value="博五">博五</div>
+                      <div class="select-option" data-value="已毕业">已毕业</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 所在地与流动 -->
+            <div class="card profile-card">
+              <h3>所在地与流动</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <span>当前城市</span>
+                  <div class="searchable-select" data-target="city">
+                    <input class="select-input" id="city" placeholder="选择或搜索城市" autocomplete="off" />
+                    <div class="select-dropdown">
+                      <div class="select-option" data-value="杭州">杭州</div>
+                      <div class="select-option" data-value="上海">上海</div>
+                      <div class="select-option" data-value="宁波">宁波</div>
+                      <div class="select-option" data-value="温州">温州</div>
+                      <div class="select-option" data-value="嘉兴">嘉兴</div>
+                      <div class="select-option" data-value="湖州">湖州</div>
+                      <div class="select-option" data-value="绍兴">绍兴</div>
+                      <div class="select-option" data-value="金华">金华</div>
+                      <div class="select-option" data-value="衢州">衢州</div>
+                      <div class="select-option" data-value="舟山">舟山</div>
+                      <div class="select-option" data-value="台州">台州</div>
+                      <div class="select-option" data-value="丽水">丽水</div>
+                      <div class="select-option" data-value="南京">南京</div>
+                      <div class="select-option" data-value="苏州">苏州</div>
+                      <div class="select-option" data-value="深圳">深圳</div>
+                      <div class="select-option" data-value="广州">广州</div>
+                      <div class="select-option" data-value="北京">北京</div>
+                      <div class="select-option" data-value="成都">成都</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span>希望匹配城市</span>
+                  <input id="targetCities" placeholder="逗号分隔，如：杭州,上海" />
+                </div>
+                <div class="field">
+                  <span>未来3个月常去城市</span>
+                  <input id="futureCities" placeholder="逗号分隔，如：杭州,宁波" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 见面与关系 -->
+            <div class="card profile-card">
+              <h3>见面与关系</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <span>可见面频率</span>
+                  <div class="searchable-select" data-target="meetFrequency">
+                    <input class="select-input" id="meetFrequency" placeholder="选择频率" autocomplete="off" />
+                    <div class="select-dropdown">
+                      <div class="select-option" data-value="weekly">每周可见面</div>
+                      <div class="select-option" data-value="biweekly">双周可见面</div>
+                      <div class="select-option" data-value="monthly">每月可见面</div>
+                      <div class="select-option" data-value="flexible">弹性安排</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span>可接受通勤时长（小时）</span>
+                  <input id="maxTravelHours" type="number" min="0" max="24" placeholder="如 3" />
+                </div>
+                <div class="field">
+                  <span>关系目标</span>
+                  <div class="searchable-select" data-target="goal">
+                    <input class="select-input" id="goal" placeholder="选择关系目标" autocomplete="off" />
+                    <div class="select-dropdown">
+                      <div class="select-option" data-value="认真恋爱">认真恋爱</div>
+                      <div class="select-option" data-value="长期关系">长期关系</div>
+                      <div class="select-option" data-value="先了解再说">先了解再说</div>
+                      <div class="select-option" data-value="交朋友">交朋友</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span>接受异地</span>
+                  <div class="searchable-select" data-target="longDistance">
+                    <input class="select-input" id="longDistance" placeholder="是否接受异地" autocomplete="off" />
+                    <div class="select-dropdown">
+                      <div class="select-option" data-value="1">接受异地</div>
+                      <div class="select-option" data-value="0">不接受异地</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <span>个人简介</span>
+                <textarea id="bio" placeholder="一句话介绍自己：你在哪，你在找怎样的关系"></textarea>
+              </div>
+            </div>
+
+            <!-- 兴趣爱好 -->
+            <div class="card profile-card">
+              <h3>兴趣爱好</h3>
+              <p class="card-note">选择你感兴趣的活动，帮助找到志同道合的人</p>
+              <div class="hobby-select" id="hobbySelect">
+                <div class="hobby-input-wrap">
+                  <input id="hobbyInput" class="hobby-input" placeholder="搜索或选择兴趣..." autocomplete="off" />
+                  <div class="hobby-dropdown" id="hobbyDropdown"></div>
+                </div>
+                <div class="hobby-tags" id="hobbyTags"></div>
+              </div>
+            </div>
+
+            <!-- 照片墙 -->
+            <div class="card profile-card">
+              <h3>照片墙</h3>
+              <p class="card-note">展示你的生活，最多6张</p>
+              <div class="photo-wall" id="photoWall">
+                <label class="photo-add" id="photoAddBtn">
+                  <span>+</span>
+                  <small>添加照片</small>
+                  <input type="file" id="photoInput" accept="image/*" multiple hidden />
+                </label>
+              </div>
+            </div>
+
+            <button id="btnSaveProfile" class="btn btn-primary btn-save">保存资料</button>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="view-matches" class="view">
+        <div class="panel match-panel">
+          <div class="match-header">
+            <button id="btnBackProfile" class="back-btn" data-back="home">←</button>
+            <h2 id="matchPanelTitle">发现</h2>
+            <span id="matchCount" class="match-count">0</span>
+          </div>
+
+          <div id="matchCardArea" class="match-card-area">
+            <div class="match-empty">加载中...</div>
+          </div>
+
+          <div id="matchActions" class="match-actions hidden">
+            <button id="btnPass" class="action-btn action-pass">
+              <span>✕</span>
+              <small>跳过</small>
+            </button>
+            <button id="btnLike" class="action-btn action-like">
+              <span>♥</span>
+              <small>感兴趣</small>
+            </button>
+          </div>
+
+          <div id="matchNav" class="match-nav hidden">
+            <button id="goMutual" class="btn small ghost">互相喜欢</button>
+            <button id="goChatList" class="btn small ghost">消息</button>
+          </div>
+
+          <div id="guestMatchCta" class="guest-match-cta hidden">
+            <p>游客模式 · 体验虚拟匹配</p>
+            <div class="row-cta">
+              <button id="guestGoRegister" class="btn btn-primary btn-save">注册获取真实推荐</button>
+              <button id="guestGoLogin" class="btn btn-ghost btn-save">已有账号去登录</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mutual Matches View -->
+    <section id="view-mutual" class="view">
+      <div class="panel match-panel">
+        <div class="match-header">
+          <button class="back-btn" data-back="matches">←</button>
+          <h2>互相喜欢</h2>
+          <span id="mutualCount" class="match-count">0</span>
+        </div>
+        <div id="mutualList" class="mutual-list">
+          <div class="match-empty">加载中...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat List View -->
+    <section id="view-chatlist" class="view">
+      <div class="panel match-panel">
+        <div class="match-header">
+          <button class="back-btn" data-back="matches">←</button>
+          <h2>消息</h2>
+        </div>
+        <div id="chatListContent" class="chat-list">
+          <div class="match-empty">加载中...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat View -->
+    <section id="view-chat" class="view">
+      <div class="panel chat-panel">
+        <div class="chat-header">
+          <button class="back-btn" id="btnBackChat">←</button>
+          <div class="chat-header-info">
+            <strong id="chatPartnerName">-</strong>
+            <small id="chatPartnerMeta">-</small>
+          </div>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-input-area">
+          <input id="chatInput" class="chat-input" placeholder="输入消息..." maxlength="2000" />
+          <button id="btnSendMsg" class="btn small btn-primary">发送</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="guestIdentityModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3>你的虚拟身份</h3>
+        <p class="modal-sub">系统已为你生成一个浙大异地研究院的虚拟身份，可以体验完整的匹配流程。</p>
+        <div class="identity-box">
+          <strong id="guestIdentityName">匿名浙大学生</strong>
+          <p id="guestIdentityMeta">杭州 · 研究生 · 在校</p>
+          <p id="guestIdentityDesc">偏好认真恋爱，期待同城相遇。</p>
+        </div>
+        <button id="guestIdentityOk" class="btn btn-primary">开始匹配</button>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
